@@ -1,0 +1,48 @@
+---
+title: "Untitled"
+author: "Art Tay"
+format:
+  pdf:
+     documentclass: article
+     papersize: letter
+     geometry:
+         margin=1in
+---
+
+```{r setup, include=FALSE}
+##Setup code
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(python.reticulate = FALSE)
+
+# Libraries
+library(tidyverse)
+library(tidymodels)
+library(kableExtra)
+
+
+tidymodels_prefer()
+```
+
+`QUARTO_R` is set to {{< env QUARTO_R >}}
+
+```{r}
+print("Hello world!")
+```
+
+```{r}
+library(Rcpp)
+sourceCpp("./rcpp.cpp")
+
+message <- hello_world()
+print(message)
+```
+
+`QUARTO_PYTHON` is set to {{< env QUARTO_PYTHON >}}
+
+```{python}
+import torch 
+
+print(torch.cuda.is_available())
+```
+
+

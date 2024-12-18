@@ -1,0 +1,28 @@
+name: r-env
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.3.3       # R version
+  - r-tidyverse        # Core tidyverse packages
+  - r-tidymodels       # Tidy models for machine learning
+  - r-kableextra       # kableExtra for HTML tables
+  - r-rcpp             # Rcpp for C++ integration
+  - r-devtools         # Tools for R package development (if needed)
+  - r-ggplot2          # ggplot2 for visualization
+  - r-dplyr            # dplyr for data manipulation
+  - r-tidyr            # tidyr for data tidying
+  - r-readr            # readr for reading data files
+  - r-purrr            # purrr for functional programming
+  - r-broom            # broom for tidying statistical outputs
+  - r-recipes          # recipes for feature engineering (from tidymodels)
+  - r-parsnip          # parsnip for modeling (from tidymodels)
+  - r-tibble           # tibble for improved data frames
+  - r-stringr          # stringr for string manipulation
+  - r-forcats          # forcats for factor manipulation
+  - r-httr             # httr for HTTP
+  - r-languageserver
+  - python=3.9         # Python for radian
+  - pip
+  - pip:
+      - radian         # Radian for enhanced R shell
+  - gxx_linux-64       # C++ compiler
