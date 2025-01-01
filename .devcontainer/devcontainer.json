@@ -6,12 +6,14 @@
     "customizations": {
         "vscode": {
             "extensions": [
-                "${containerWorkspaceFolder}/quarto-1.117.0.vsix", 
+                "${containerWorkspaceFolder}/.devcontainer/quarto-1.117.0.vsix", 
                 "reditorsupport.r", 
                 "ms-python.python", 
                 "ms-python.vscode-pylance", 
                 "ms-toolsai.jupyter", 
-                "christian-kohler.path-intellisense"
+                "christian-kohler.path-intellisense",
+                "streetsidesoftware.code-spell-checker",
+                "pascalsenn.keyboard-quickfix"
             ], 
             "settings": {
                 "quarto.path": "/opt/quarto/bin/",
