@@ -10,3 +10,6 @@
 [submodule "SES"]
 	path = SES
 	url = git@github.com:PreckLi/SES.git
+[submodule "GIP-Framework"]
+	path = GIP-Framework
+	url = git@github.com:Wangyuwen0627/GIP-Framework.git
