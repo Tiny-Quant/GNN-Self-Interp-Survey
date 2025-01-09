@@ -4,3 +4,6 @@
 [submodule "PrototypeGNN"]
 	path = PrototypeGNN
 	url = git@github.com:KRLGroup/PrototypeGNN.git
+[submodule "PGIB"]
+	path = PGIB
+	url = git@github.com:sang-woo-seo/PGIB.git
