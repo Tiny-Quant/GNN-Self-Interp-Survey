@@ -1,3 +1,6 @@
 [submodule "ProtGNN"]
 	path = ProtGNN
 	url = .\\ProtGNN\\
+[submodule "PrototypeGNN"]
+	path = PrototypeGNN
+	url = git@github.com:KRLGroup/PrototypeGNN.git
