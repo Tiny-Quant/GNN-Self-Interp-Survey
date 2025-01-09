@@ -7,3 +7,6 @@
 [submodule "PGIB"]
 	path = PGIB
 	url = git@github.com:sang-woo-seo/PGIB.git
+[submodule "SES"]
+	path = SES
+	url = git@github.com:PreckLi/SES.git
