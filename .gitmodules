@@ -13,3 +13,6 @@
 [submodule "GIP-Framework"]
 	path = GIP-Framework
 	url = git@github.com:Wangyuwen0627/GIP-Framework.git
+[submodule "megan_global_explanations"]
+	path = megan_global_explanations
+	url = git@github.com:aimat-lab/megan_global_explanations.git
