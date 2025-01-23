@@ -47,6 +47,12 @@ RUN conda env create -f /tmp/py_env.yml && \
     echo "conda activate py39" >> ~/.bashrc
 ENV Path=/opt/miniconda/envs/py39/bin:$Path
 
+# Pytorch Geometric 
+RUN pip install torch_geometric && \ 
+    pip install pyg_lib torch_scatter \ 
+    torch_sparse torch_cluster torch_spline_conv \ 
+    -f https://data.pyg.org/whl/torch-2.4.0+cu124.html
+
 # Create conda r environment.
 COPY .devcontainer/r_env.yml /tmp/r_env.yml
 RUN conda env create -f /tmp/r_env.yml && \
