@@ -5,7 +5,7 @@ FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
 WORKDIR /repo
 
 # Install linux tools. 
-ENV DEBIAN_FRONTEND noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
@@ -31,7 +31,7 @@ RUN git config --global user.name "container" && \
 RUN wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh && \
     bash /tmp/miniconda.sh -b -p /opt/miniconda && \
     rm /tmp/miniconda.sh
-ENV PATH /opt/miniconda/bin:$PATH
+ENV PATH=/opt/miniconda/bin:$PATH
 RUN pip install --upgrade pip
 
 # Install quarto. 
@@ -48,10 +48,10 @@ RUN conda env create -f /tmp/py_env.yml && \
 ENV Path=/opt/miniconda/envs/py39/bin:$Path
 
 # Pytorch Geometric 
-RUN pip install torch_geometric && \ 
-    pip install pyg_lib torch_scatter \ 
-    torch_sparse torch_cluster torch_spline_conv \ 
-    -f https://data.pyg.org/whl/torch-2.4.0+cu124.html
+# RUN pip install torch_geometric && \ 
+#     pip install pyg_lib torch_scatter \ 
+#     torch_sparse torch_cluster torch_spline_conv \ 
+#     -f https://data.pyg.org/whl/torch-2.4.0+cu124.html
 
 # Create conda r environment.
 COPY .devcontainer/r_env.yml /tmp/r_env.yml
@@ -61,9 +61,9 @@ ENV Path=/opt/miniconda/envs/r_env/bin:$Path
 ENV R_HOME=/opt/miniconda/envs/r-env/lib/R
 
 # Set environment variables for locale
-ENV LANG en_US.UTF-8
-ENV LANGUAGE en_US:en
-ENV LC_ALL en_US.UTF-8
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
 
 # Expose port for Jupyter.
 EXPOSE 8888
