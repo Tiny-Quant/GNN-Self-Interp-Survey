@@ -45,7 +45,7 @@ RUN conda env create -f /tmp/py_env.yml && \
     conda clean --all --yes && \ 
     conda init bash && \ 
     echo "conda activate py39" >> ~/.bashrc
-ENV Path=/opt/miniconda/envs/py39/bin:$Path
+ENV PATH=/opt/miniconda/envs/py39/bin:$PATH
 
 # Pytorch Geometric 
 # RUN pip install torch_geometric && \ 
@@ -57,7 +57,7 @@ ENV Path=/opt/miniconda/envs/py39/bin:$Path
 COPY .devcontainer/r_env.yml /tmp/r_env.yml
 RUN conda env create -f /tmp/r_env.yml && \
     conda clean --all --yes 
-ENV Path=/opt/miniconda/envs/r_env/bin:$Path
+ENV PATH=/opt/miniconda/envs/r_env/bin:$PATH
 ENV R_HOME=/opt/miniconda/envs/r-env/lib/R
 
 # Set environment variables for locale
