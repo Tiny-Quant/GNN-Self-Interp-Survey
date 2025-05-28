@@ -4,7 +4,6 @@ version: '3.8'
 services:
 
   devcontainer:
-    image: ghcr.io/tiny-quant/torch-1-gpu-quarto-r_conda-rcpp:latest
     build:
       context: .. # Look up a directory.
       dockerfile: .devcontainer/Dockerfile

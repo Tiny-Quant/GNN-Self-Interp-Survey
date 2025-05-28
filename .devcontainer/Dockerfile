@@ -27,40 +27,26 @@ RUN bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/
 RUN git config --global user.name "container" && \
     git config --global user.email "container@docker.com"
 
-# Install miniconda. 
-RUN wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh && \
-    bash /tmp/miniconda.sh -b -p /opt/miniconda && \
-    rm /tmp/miniconda.sh
-ENV PATH=/opt/miniconda/bin:$PATH
-RUN pip install --upgrade pip
+# Install micromamba. 
+ENV MAMBA_ROOT_PREFIX=/opt/micromamba
+ENV PATH=$MAMBA_ROOT_PREFIX/bin:$PATH
+RUN curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+  | tar -xvj -C /usr/local/bin --strip-components=1 bin/micromamba
 
-# Install quarto. 
-RUN curl -LO https://quarto.org/download/latest/quarto-linux-amd64.deb
-RUN gdebi --non-interactive quarto-linux-amd64.deb
-RUN quarto install tinytex
+# Build micromamba env from yaml. 
+COPY .devcontainer/micromamba_env.txt /tmp/micromamba_env.txt
+RUN --mount=type=cache,target=${MAMBA_ROOT_PREFIX}/pkgs,sharing=locked,id=conda_cache \
+    micromamba install -n base -y -f /tmp/micromamba_env.txt && \
+    echo 'eval "$(micromamba shell hook --shell=bash)"' >> ~/.bashrc && \
+    echo 'micromamba activate base' >> ~/.bashrc
 
-# Create conda python environment.
-COPY .devcontainer/py_env.yml /tmp/py_env.yml
-RUN conda env create -f /tmp/py_env.yml && \
-    conda clean --all --yes && \ 
-    conda init bash && \ 
-    echo "conda activate py39" >> ~/.bashrc
-ENV PATH=/opt/miniconda/envs/py39/bin:$PATH
+# Install remaining pip dependencies. 
+COPY .devcontainer/pip-pkgs.txt /tmp/pip-pkgs.txt
+RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked,id=pip_cache \
+    micromamba run pip install --upgrade pip
 
-# Pytorch Geometric 
-# RUN pip install torch_geometric && \ 
-#     pip install pyg_lib torch_scatter \ 
-#     torch_sparse torch_cluster torch_spline_conv \ 
-#     -f https://data.pyg.org/whl/torch-2.4.0+cu124.html
+RUN micromamba run pip3 install -r /tmp/pip-pkgs.txt 
 
-# Create conda r environment.
-COPY .devcontainer/r_env.yml /tmp/r_env.yml
-RUN conda env create -f /tmp/r_env.yml && \
-    conda clean --all --yes 
-ENV PATH=/opt/miniconda/envs/r_env/bin:$PATH
-ENV R_HOME=/opt/miniconda/envs/r-env/lib/R
-
-# Set environment variables for locale
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
