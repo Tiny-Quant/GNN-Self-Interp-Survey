@@ -19,3 +19,6 @@
 [submodule "graph_attention_student"]
 	path = graph_attention_student
 	url = git@github.com:aimat-lab/graph_attention_student.git
+[submodule "kergnns"]
+	path = kergnns
+	url = git@github.com:asFeng/kergnns.git
