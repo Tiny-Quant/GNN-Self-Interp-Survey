@@ -22,3 +22,15 @@
 [submodule "kergnns"]
 	path = kergnns
 	url = git@github.com:asFeng/kergnns.git
+[submodule "soft-mask-gnn"]
+	path = soft-mask-gnn
+	url = git@github.com:qslim/soft-mask-gnn.git
+[submodule "DIR-GNN"]
+	path = DIR-GNN
+	url = git@github.com:Wuyxin/DIR-GNN.git
+[submodule "SUNNY-GNN"]
+	path = SUNNY-GNN
+	url = git@github.com:SJTU-DMTai/SUNNY-GNN.git
+[submodule "GSAT"]
+	path = GSAT
+	url = git@github.com:Graph-COM/GSAT.git
