@@ -1,5 +1,4 @@
-# A Survey of Self-Interpretable Graph Neural
-Network Models
+# A Survey of Self-Interpretable Graph Neural Network Models
 
 ## Abstract 
 
