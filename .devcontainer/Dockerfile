@@ -47,6 +47,19 @@ RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked,id=pip_cache \
 
 RUN micromamba run pip3 install -r /tmp/pip-pkgs.txt 
 
+# =========================
+# OpenCode
+# =========================
+ARG OPENCODE_VER=1.18.5
+
+RUN set -eux; \
+    URL="https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VER}/opencode-linux-x64.tar.gz"; \
+    curl -fL "$URL" -o opencode.tar.gz; \
+    tar -xzf opencode.tar.gz; \
+    mv opencode /usr/local/bin/opencode; \
+    chmod +x /usr/local/bin/opencode; \
+    rm opencode.tar.gz
+
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
